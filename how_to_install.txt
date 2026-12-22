@@ -1,0 +1,26 @@
+Modo Portátil: Rodar Sem Instalar
+
+Linux & macOS:
+python3 aisessiontool.zip
+
+No Windows (PowerShell ou Prompt de Comando):
+python aisessiontool.zip
+
+------------------------------------------
+instalar permanentemente:
+
+Linux & macOS:
+cd ~/aisessiontool
+chmod +x src/install.sh
+./src/install.sh
+
+Windows (PowerShell):
+cd $env:USERPROFILE\aisessiontool
+.\src\install.ps1
+
+------------------------------------------
+Interface Visual:
+ast
+
+help:
+ast -h

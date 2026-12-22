@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aisessiontool"
+version = "1.4.1"
+description = "Gerenciador multiplataforma de sessões do Gemini CLI, Claude Code e Antigravity (agy)"
+authors = [
+    { name = "Willian Santos" }
+]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "textual>=0.40.0",
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+aisessiontool = "aisessiontool.cli:main"
+ast = "aisessiontool.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["aisessiontool*"]
