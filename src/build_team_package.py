@@ -87,13 +87,20 @@ def main() -> int:
         # Only the packaged branch: drop the other branches brought by the local clone
         for r in git("for-each-ref", "--format=%(refname)", "refs/remotes/origin", cwd=repo).splitlines():
             if r != f"refs/remotes/origin/{branch}":
-                git("update-ref", "-d", r, cwd=repo)
+                git("update-ref", "--no-deref", "-d", r, cwd=repo)
         for t in git("tag", "-l", cwd=repo).splitlines():
             git("tag", "-d", t, cwd=repo)
         git("remote", "set-url", "origin", url, cwd=repo)
         git("remote", "set-head", "origin", branch, cwd=repo)
         git("reflog", "expire", "--expire=now", "--all", cwd=repo)
         git("gc", "-q", "--prune=now", cwd=repo)
+        # No trace of the machine that built the package (FETCH_HEAD keeps the local source path)
+        for leftover in ("FETCH_HEAD", "ORIG_HEAD", "logs"):
+            target = repo / ".git" / leftover
+            if target.is_dir():
+                shutil.rmtree(target, ignore_errors=True)
+            elif target.exists():
+                target.unlink()
         shutil.rmtree(repo / ".git" / "hooks", ignore_errors=True)
         (repo / ".git" / "hooks").mkdir()
 

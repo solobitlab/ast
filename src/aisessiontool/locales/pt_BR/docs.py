@@ -247,4 +247,5 @@ Custos são estimativas pelo preço público de API. Guia completo no terminal: 
     "General improvements.": "Melhorias gerais.",
     "Bug fixes.": "Correção de bugs.",
     "Installation and update improvements.": "Melhorias na instalação e na atualização.",
+    "Installation package improvements.": "Melhorias no pacote de instalação.",
 }

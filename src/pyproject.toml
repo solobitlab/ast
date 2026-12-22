@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aisessiontool"
-version = "1.4.1"
+version = "1.4.2"
 description = "Gerenciador multiplataforma de sessões do Gemini CLI, Claude Code e Antigravity (agy)"
 authors = [
     { name = "Willian Santos" }

@@ -22,6 +22,14 @@ SECTIONS = [
 
 RELEASES: List[Dict] = [
     {
+        "version": "1.4.2",
+        "date": "2026-12-22",
+        "summary": "Installation package improvements.",
+        "improvements": [
+            "Installation package improvements.",
+        ],
+    },
+    {
         "version": "1.4.1",
         "date": "2026-12-22",
         "summary": "Installation and update improvements.",
